@@ -4,11 +4,11 @@
   require_once("includes/inicio.php");
   require_once("includes/header.php");
 
-  if (empty($_SESSION["csrf_token"])) {
-    $_SESSION["csrf"] = bin2hex(random_bytes(32));
-  }
+  requerirInvitado();
+  $volver = destinoSeguro((string) ($_GET['volver'] ?? $_POST['volver'] ?? ''));
 
   if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    exigirCsrf("login.php");
     $email = trim((string) ($_POST['email'] ?? ''));
     $password = (string) ($_POST['password'] ?? '');
     $usuario = buscarUsuarioPorEmail($email);
@@ -16,7 +16,7 @@
     if ($usuario !== null && password_verify($password, $usuario['password'])) {
       iniciarSesion($usuario);
       guardarMensaje('success', 'Bienvenido/a, ' . $usuario['nombre'] . '.');
-      header('Location: catalogo.php');
+      header('Location: ' . $volver);
       exit;
     }
 
@@ -37,7 +37,8 @@
           <?php } ?>
 
           <form method="POST" action="login.php">
-            <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($_SESSION["csrf"]) ?>" />
+            <input type="hidden" name="volver" value="<?= e($volver) ?>">
+            <?= campoCsrf() ?>
             
             <!-- EMAIL -->
             <div class="mb-3">
@@ -47,7 +48,6 @@
                 id="email"
                 name="email"
                 class="form-control"
-                value=""
                 autocomplete="email"
                 required />
             </div>

@@ -9,7 +9,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title><?php echo "$title • ".SITE_NAME?></title>
+  <title><?= "$title • " . SITE_NAME ?></title>
   <!-- Incluimos Bootstrap-->
   <link
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -56,10 +56,11 @@
           </a>
           <!-- Login / Usuario (UD3 en adelante) -->
           <?php if ($usuario = usuarioActual()): ?>
-          <span class="text-light small">Hola, <strong><?= $_SESSION["usuario"]["nombre"] ?></strong></span>
+          <span class="text-light small">Hola, <strong><?= e($_SESSION["usuario"]["nombre"]) ?></strong></span>
           <form method="post" action="logout.php" class="m-0">
-          <button type="submit" class="btn btn-sm btn-outline-light">Cerrar
-          sesión</button>
+            <?= campoCsrf() ?>
+            <button type="submit" class="btn btn-sm btn-outline-light">Cerrar
+            sesión</button>
           </form>
           <?php else: ?>
           <a href="login.php" class="btn btn-primary">Iniciar sesión</a>
@@ -75,6 +76,6 @@
     if ($mensaje) { 
     ?>
         <div class="container mt-3 alert alert-<?= $mensaje['tipo'] ?>">
-            <?= $mensaje['texto'] ?>
+            <?= e($mensaje['texto']) ?>
         </div>
     <?php } ?>

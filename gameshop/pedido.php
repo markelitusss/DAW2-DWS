@@ -38,7 +38,7 @@
                     <?php endforeach; ?>
                     </ul>
                     <p class="d-flex justify-content-between fw-bold bordertop pt-2">
-                        <span>Total pagado</span><span><?= precio_formateado($pedido['total']) ?></span>
+                        <span>Total pagado</span><span><?= precio_formateado($pedido['totales']) ?></span>
                     </p>
                     <h2 class="h6 text-uppercase text-muted mt-4">Lo enviaremos a</h2>
                     <address class="mb-0">

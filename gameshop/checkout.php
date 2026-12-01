@@ -24,7 +24,8 @@
     ];
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-        // exigirCsrf('checkout.php');
+        exigirCsrf("checkout.php");
+        
         foreach (array_keys($envio) as $campo) {
             $envio[$campo] = trim((string) ($_POST[$campo] ?? ''));
         }
@@ -65,6 +66,7 @@
         <div class="col-6">
             <h2 class="text-center">Datos del envío</h2>
             <form action="checkout.php" method="POST">
+                <?= campoCsrf() ?>
                 <label for="nombre" class="form-label">Nombre</label>
                 <input type="text" name="nombre" class="form-control <?= isset($errores["nombre"]) ? "is-invalid" : "" ?>" value="<?= e($envio['nombre']) ?>">
                 <div class="invalid-feedback">

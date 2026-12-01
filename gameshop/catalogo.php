@@ -49,11 +49,11 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                     <div class="form-check mb-1">
                         <input class="form-check-input" type="radio"
                             name="plataforma"
-                            value="<?php echo $plataforma["nombre"] ?>"
-                            id="<?php echo $plataforma["nombreSlug"] ?>">
+                            value="<?= e($plataforma["nombre"]) ?>"
+                            id="<?= e($plataforma["nombreSlug"]) ?>">
                         <label class="form-check-label"
-                            for="<?php echo $plataforma["nombreSlug"] ?>">
-                            <?php echo $plataforma["nombre"] ?>
+                            for="<?= e($plataforma["nombreSlug"]) ?>">
+                            <?= e($plataforma["nombre"]) ?>
                         </label>
                     </div>
                     <?php } ?>
@@ -159,7 +159,7 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
             <!-- CABECERA: resultados + ordenación -->
             <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                 <span class="text-muted small">
-                    Mostrando <strong><?php echo count($juegosFiltrado) ?></strong> juegos
+                    Mostrando <strong><?= count($juegosFiltrado) ?></strong> juegos
                 </span>
                 <select class="form-select form-select-sm w-auto">
                     <option value="1" selected>Nombre A–Z</option>
@@ -190,22 +190,22 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                             <div class="card-img-top bg-light d-flex align-items-center
                               justify-content-center fs-1 position-relative"
                                 style="height:110px">
-                                <?php echo $juego["game_icon"] ?>
+                                <?= e($juego["game_icon"]) ?>
                                 <div class="position-absolute top-0 start-0 m-2">
-                                    <span class="badge <?php echo badge_plataforma($juego["game_platform"]) ?>"><?php echo htmlspecialchars($juego["game_platform"]) ?></span>
+                                    <span class="badge <?= badge_plataforma($juego["game_platform"]) ?>"><?= e($juego["game_platform"]) ?></span>
                                 </div>
                                 <?php
                                 if ($juego["descuento"] > 0) {
                                 ?>
                                     <div class="position-absolute top-0 end-0 m-2">
-                                        <span class="badge text-bg-danger"><?php echo "-" . $juego["descuento"] . "%"; ?></span>
+                                        <span class="badge text-bg-danger"><?= "-" . $juego["descuento"] . "%"; ?></span>
                                     </div>
                                 <?php } ?>
                             </div>
 
                             <div class="card-body d-flex flex-column">
                                 <h6 class="card-title mb-1">
-                                    <?php echo htmlspecialchars($juego["game_title"]) ?>
+                                    <?= e($juego["game_title"]) ?>
                                 </h6>
                                 <!-- Estrellas de valoración -->
                                 <div class="text-warning small mb-1">
@@ -222,19 +222,19 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                                     ?>
                                 </div>
                                 <small class="text-muted">
-                                    <?php echo htmlspecialchars($juego["game_genre"]) ?>
+                                    <?= e($juego["game_genre"]) ?>
                                 </small>
                                 <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
                                     <div>
                                         <?php
                                         if ($juego["descuento"] > 0) {
                                         ?>
-                                            <span class="fw-semibold text-primary fs-6"><?php echo precio_formateado($juego["precio"] * (100 - $juego["descuento"]) / 100); ?></span>
-                                            <small class="text-muted text-decoration-line-through ms-1"><?php echo precio_formateado($juego["precio"]); ?></small>
+                                            <span class="fw-semibold text-primary fs-6"><?= precio_formateado($juego["precio"] * (100 - $juego["descuento"]) / 100); ?></span>
+                                            <small class="text-muted text-decoration-line-through ms-1"><?= precio_formateado($juego["precio"]); ?></small>
                                         <?php
                                         } else {
                                         ?>
-                                            <span class="fw-semibold text-primary fs-6"><?php echo precio_formateado($juego["precio"]); ?></span>
+                                            <span class="fw-semibold text-primary fs-6"><?= precio_formateado($juego["precio"]); ?></span>
                                         <?php
                                         }
                                         ?>
@@ -243,6 +243,7 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                                     if ($juego["stock"] > 0) {
                                     ?>
                                         <form action="carrito.php" method="post">
+                                            <?= campoCsrf() ?>
                                             <input type="hidden" name="accion" value="agregar">
                                             <input type="hidden" name="id" value="<?= $juego["id"] ?>">
                                             <input type="hidden" name="cantidad" value="1">
@@ -250,11 +251,11 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                                         </form>
                                     <?php } ?>
                                 </div>
-                                <small class="<?= estadoStock($juego["stock"]) === "Agotado" ? "text-danger fw-bold" : "text-muted"?>"><?php echo estadoStock($juego["stock"]) ?></small>
+                                <small class="<?= estadoStock($juego["stock"]) === "Agotado" ? "text-danger fw-bold" : "text-muted"?>"><?= estadoStock($juego["stock"]) ?></small>
                             </div>
 
                             <div class="card-footer bg-transparent">
-                                <a href="<?php echo "producto.php?slug=".generarSlug($juego["game_title"]) ?>" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
+                                <a href="<?= "producto.php?slug=".generarSlug($juego["game_title"]) ?>" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
                             </div>
 
                         </div>

@@ -7,6 +7,7 @@
         exit;
     }
 
+    exigirCsrf("catalogo.php");
     cerrarSesion();
 
     session_id(session_create_id());

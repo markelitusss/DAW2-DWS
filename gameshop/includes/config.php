@@ -17,6 +17,8 @@
     //IMPORTANTE!!!! (pon la ruta a tu subcarpeta)
     define('BASE_URL',"http://localhost/gameshop");
 
+    const PAGINAS_VOLVER = ['catalogo.php', 'carrito.php', 'checkout.php'];
+
     if (session_status() === PHP_SESSION_NONE) {
         ini_set('session.use_strict_mode', '1'); 
         session_set_cookie_params([

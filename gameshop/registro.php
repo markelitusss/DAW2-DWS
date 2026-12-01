@@ -2,6 +2,8 @@
     declare(strict_types=1);
     require_once 'includes/inicio.php';
 
+    requerirInvitado();
+
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
       $_SESSION["csrf"] = bin2hex(random_bytes(32));
     }
@@ -10,6 +12,8 @@
     $datos = ['nombre' => '', 'email' => ''];
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+        exigirCsrf("registro.php");
+
         if (!isset($_SESSION["csrf"]) && !isset($_POST["csrf"]) && $_SESSION["csrf"] !== $_POST["csrf"]) {
           header("Location: registro.php");
           exit;
@@ -45,7 +49,7 @@ require_once("includes/header.php");
           <h2 class="h4 mb-4 text-center">Registro</h2>
 
           <form method="POST" action="registro.php">
-            <input type="hidden" name="csrf" value="<?= $_SESSION["csrf"] ?>" />
+            <?= campoCsrf() ?>
             
             <div class="mb-3">
               <label for="nombre" class="form-label">Nombre</label>

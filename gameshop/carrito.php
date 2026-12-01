@@ -5,6 +5,7 @@
     require_once("includes/header.php");
 
     if ($_SERVER["REQUEST_METHOD"] === "POST") {
+        exigirCsrf('carrito.php');
 
         if (isset($_POST["accion"]) && !empty($_POST["accion"])) {
             $accion = htmlspecialchars($_POST["accion"]);
@@ -94,10 +95,11 @@
                 <?php foreach ($lineas as $linea) {   
                 ?>
                 <tr>
-                    <td><?= $linea["producto"] ?></td>
-                    <td><?= $linea["unitario"] ?></td>
+                    <td><?= e($linea["producto"]) ?></td>
+                    <td><?= e($linea["unitario"]) ?></td>
                     <td>
                         <form method="post" action="carrito.php" class="d-flex gap-1">
+                            <?= campoCsrf() ?>
                             <input type="hidden" name="accion" value="actualizar">
                             <input type="hidden" name="id" value="<?= $linea['id'] ?>">
                             <input type="number" name="cantidad" value="<?= $linea['cantidad'] ?>"
@@ -108,6 +110,7 @@
                     <td><?= precio_formateado($linea["subtotal"]) ?></td>
                     <td>
                         <form method="post" action="carrito.php">
+                            <?= campoCsrf() ?>
                             <input type="hidden" name="accion" value="eliminar">
                             <input type="hidden" name="id" value="<?= $linea['id'] ?>">
                             <button type="submit" class="btn btn-sm btn-outline-danger">🗑</button>
@@ -117,6 +120,7 @@
                 <?php } ?>
             </table>
             <form action="carrito.php" method="post" class="mb-3 d-flex justify-content-end">
+                <?= campoCsrf() ?>
                 <input type="hidden" name="accion" value="vaciar">
                 <button type="submit" class="btn btn-outline-danger">Vaciar carrito</button>
             </form>
