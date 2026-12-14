@@ -35,4 +35,10 @@
     if (!isset($_SESSION["carrito"])) {
         $_SESSION["carrito"] = [];
     }
+
+    const DB_HOST = 'localhost';
+    const DB_NAME = 'gameshop';
+    const DB_USER = 'root';
+    const DB_PASS = '';
+
 ?>
