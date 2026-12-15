@@ -53,16 +53,16 @@
         return $mensaje;
     }
 
-    function lineasCarrito(array $productos): array {
+    function lineasCarrito(): array {
         $lineas = [];
         foreach (obtenerCarrito() as $id => $cantidad) {
-            $producto = buscarProducto($productos, $id);
+            $producto = buscarProducto((int) $id);
 
             if (is_null($producto)) {
                 continue;
             }
             else {
-                array_push($lineas, ["id"=> $id, "producto" => $producto["game_title"], "cantidad" => $cantidad, "unitario" => precio_formateado(precioFinal($producto)), "subtotal" => precioFinal($producto) * $cantidad]);
+                array_push($lineas, ["id"=> $id, "producto" => $producto["nombre"], "cantidad" => $cantidad, "unitario" => precio_formateado(precioFinal($producto)), "subtotal" => precioFinal($producto) * $cantidad]);
             }
         }
 

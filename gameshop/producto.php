@@ -1,7 +1,25 @@
 <?php
+
 declare(strict_types=1);
 $title = "Producto";
 require_once("includes/inicio.php");
+
+$id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
+$producto = $id === false ? null : buscarProducto($id);
+if ($producto === null) {
+    http_response_code(404);
+    $title = 'Producto no encontrado';
+    require_once 'includes/header.php';
+?>
+    <main class="container">
+        <h2 class="text-center mt-5">Ese juego no está en nuestro catálogo</h2>
+        <a href="catalogo.php" class="d-block mx-auto w-25 mt-3 btn btn-primary">Volver al catálogo</a>
+    </main>
+<?php
+    require_once 'includes/footer.php';
+    exit;
+}
+
 require_once("includes/header.php");
 ?>
 <main class="container my-4">
@@ -10,13 +28,13 @@ require_once("includes/header.php");
     <nav aria-label="breadcrumb" class="mb-4">
         <ol class="breadcrumb">
             <li class="breadcrumb-item">
-                <a href="#">Inicio</a>
+                <a href="index.php">Inicio</a>
             </li>
             <li class="breadcrumb-item">
-                <a href="#">Catálogo</a>
+                <a href="catalogo.php">Catálogo</a>
             </li>
             <li class="breadcrumb-item active">
-                Zelda: Tears of the Kingdom
+                <?= e($producto["nombre"]) ?>
             </li>
         </ol>
     </nav>
@@ -29,12 +47,14 @@ require_once("includes/header.php");
             <div class="bg-light rounded-3 d-flex align-items-center
                       justify-content-center position-relative"
                 style="height: 320px; font-size: 7rem;">
-                🧝
+                <?= e($producto["emoji"]) ?>
                 <!-- Badge oferta si aplica -->
+                <?php if ($producto["descuento"] > 0) { ?>
                 <span class="position-absolute top-0 end-0 m-3
                              badge text-bg-danger fs-6">
-                    -10%
+                    <?= $producto["descuento"] === 0 ? "" : $producto["descuento"] . " %" ?>
                 </span>
+                <?php } ?>
             </div>
         </div>
 
@@ -43,63 +63,100 @@ require_once("includes/header.php");
 
             <!-- Badge plataforma + género -->
             <div class="d-flex gap-2 mb-2">
-                <span class="badge text-bg-success">Switch</span>
+                <span class="badge text-bg-success"><?= e($producto["plataforma"]) ?></span>
                 <span class="badge text-bg-secondary">
-                    Aventura
+                    <?= e($producto["genero"]); ?>
                 </span>
+                <?php if ($producto["destacado"] === true) { ?>
+                <span class="badge text-bg-warning">
+                    Destacadp
+                </span>
+                <?php } ?>
             </div>
 
             <!-- Título -->
             <h1 class="h2 fw-semibold mb-2">
-                Zelda: Tears of the Kingdom
+                <?= e($producto["nombre"]) ?>
             </h1>
 
             <!-- Estrellas -->
             <div class="text-warning fs-5 mb-3">
-                ★★★★☆
+                <?php
+                $stars = match ($producto["valoracion"]) {
+                    1 => "★☆☆☆☆",
+                    2 => "★★☆☆☆",
+                    3 => "★★★☆☆",
+                    4 => "★★★★☆",
+                    5 => "★★★★★"
+                };
+
+                echo $stars
+                ?>
                 <small class="text-muted fs-6 ms-1">
-                    (4/5)
+                    <?= "(" . $producto["valoracion"] . "/5)" ?>
                 </small>
             </div>
 
+            <p>
+                Lanzamiento: <?= formatearFecha($producto["lanzamiento"]) ?>
+            </p>
+
             <!-- Descripción -->
             <p class="text-muted mb-4">
-                La secuela de Breath of the Wild. Explora Hyrule con nuevas habilidades y un vasto mundo en el cielo.
+                <?= e($producto["descripcion"]) ?>
             </p>
 
             <!-- Bloque de precio -->
             <div class="mb-4">
                 <span class="fs-3 fw-bold text-primary">
-                    59,99 €
+                    <?= precio_formateado($producto["precio"]) ?>
                 </span>
-
+                
+                <?php if ($producto["descuento"] > 0) {?>
                 <span class="fs-5 text-muted text-decoration-line-through ms-2">
-                    69,99 €
+                    <?= precio_formateado($producto["precio"] * (100 - $producto["descuento"]) / 100) ?>
                 </span>
                 <span class="badge text-bg-danger ms-2">
-                    Ahorras 10,00 €
+                    <?= "Ahorras " . precio_formateado($producto["precio"] * ($producto["descuento"] / 100)) ?>
                 </span>
+                <?php } ?>
             </div>
 
-            <!-- Versión UD2: enlace GET -->
-            <a href="carrito.php"
-                class="btn btn-primary btn-lg me-2">
-                🛒 Añadir al carrito
-            </a>
+            <p class="<?= estadoStock($producto["stock"]) === "Agotado" ? "text-danger fw-bold" : "text-muted"?>"><?= estadoStock($producto["stock"]) ?></p>
 
-            <a href="catalogo.php" class="btn btn-outline-secondary btn-lg">
+            <!-- Versión UD2: enlace GET -->
+            <?php 
+              if ($producto["stock"] > 0) {
+                ?>
+                <form action="carrito.php" method="post">
+                  <?= campoCsrf() ?>
+                  <input type="hidden" name="accion" value="agregar">
+                  <input type="hidden" name="id" value="<?= $juego["id"] ?>">
+                  <select name="cantidad" class="form-select d-inline w-25 me-5">
+                    <?php for ($i = 1; $i <= min($producto["stock"], MAX_POR_PRODUCTO); $i++) { ?>
+                        <option value="<?= $i ?>"><?= $i ?></option>
+                    <?php } ?>
+                  </select>
+                  <button type="submit" class="btn btn-lg btn-primary">+ Carrito</button>
+                </form>
+            <?php } ?>
+
+            <a href="catalogo.php" class="btn btn-outline-secondary mt-3">
                 ← Volver al catálogo
             </a>
 
             <!-- Aviso de envío gratis -->
+            <?php if ($producto["precio"] * (100 - $producto["descuento"]) / 100 >= ENVIO_GRATIS_DESDE) { ?>
             <div class="alert alert-success d-flex align-items-center mt-3 py-2">
-                ✅ Este producto incluye envío gratis
+                Envio gratis incluido
             </div>
+            <?php } else { ?>
             <div class="alert alert-light d-flex align-items-center mt-3 py-2">
                 🚚 Añade <strong>&nbsp;
-                    5,01 €
+                    <?= precio_formateado(ENVIO_GRATIS_DESDE - precioFinal($producto)) ?>
                 </strong>&nbsp; más para envío gratis
             </div>
+            <?php } ?>
         </div>
     </div>
     <!-- fin row ficha -->

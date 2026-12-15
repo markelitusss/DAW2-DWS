@@ -3,6 +3,7 @@ declare(strict_types=1);
 $title = "Inicio";
 require_once("includes/inicio.php");
 require_once("includes/header.php");
+$juegos = obtenerProductos();
 
 // Comprobaciones previas
 assert(count(obtenerDestacados($juegos)) === 4);
@@ -69,11 +70,11 @@ assert(generarSlug(' ¡Hola, mundo! ') === 'hola-mundo');
           class="card-img-top bg-light d-flex align-items-center justify-content-center fs-1 position-relative"
           style="height: 120px">
           <?=
-          e($juego["game_icon"]);
+          e($juego["emoji"]);
           ?>
           <!-- Badge de plataforma (esquina superior izquierda) -->
           <div class="position-absolute top-0 start-0 m-2">
-            <span class="badge <?= badge_plataforma($juego["game_platform"]) ?>"><?= e($juego["game_platform"])?></span>
+            <span class="badge <?= badge_plataforma($juego["plataforma"]) ?>"><?= e($juego["plataforma"])?></span>
           </div>
           <!-- Badge OFERTA si tiene precio anterior -->
            <?php 
@@ -86,8 +87,8 @@ assert(generarSlug(' ¡Hola, mundo! ') === 'hola-mundo');
         </div>
         <!-- Cuerpo de la card -->
         <div class="card-body d-flex flex-column">
-          <h6 class="card-title mb-1"><?= e($juego["game_title"]);?></h6>
-          <small class="text-muted"><?= e($juego["game_genre"]);?></small>
+          <h6 class="card-title mb-1"><?= e($juego["nombre"]);?></h6>
+          <small class="text-muted"><?= e($juego["genero"]);?></small>
 
           <!-- Precio -->
           <div
@@ -123,7 +124,7 @@ assert(generarSlug(' ¡Hola, mundo! ') === 'hola-mundo');
         </div>
         <!-- Pie de la card: enlace a ficha del producto -->
         <div class="card-footer bg-transparent">
-          <a href="<?= "producto.php?slug=".generarSlug($juego["game_title"]) ?>" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
+          <a href="producto.php?id=<?= $juego["id"]?>" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
         </div>
       </div>
     </div>

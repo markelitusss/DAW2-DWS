@@ -82,14 +82,11 @@
         return $result;
     }
 
-    function buscarProducto(array $productos, int $id): ?array {
-        foreach ($productos as $producto) {
-            if ($producto["id"] === $id) {
-                return $producto;
-            }
-        }
-
-        return null;
+    function buscarProducto(int $id): ?array {
+        $stmt = db()->prepare('SELECT ' . COLUMNAS_PRODUCTO . ' FROM productos WHERE id = :id');
+        $stmt->execute([':id' => $id]);
+        $fila = $stmt->fetch();
+        return $fila === false ? null : filaAProducto($fila);
     }
 
     function precioFinal(array $producto) {
@@ -98,5 +95,9 @@
 
     function e(string $texto): string{
         return htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
+    }
+
+    function formatearFecha(string $fecha) {
+        return date("d/m/Y", strtotime($fecha));
     }
 ?>

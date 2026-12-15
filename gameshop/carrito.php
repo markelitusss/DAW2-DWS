@@ -12,7 +12,7 @@
         }
         if (isset($_POST["id"]) && !empty($_POST["id"])) {
             $id = htmlspecialchars($_POST["id"]);
-            $producto = buscarProducto($juegos, intval($id));
+            $producto = $id === false ? null : buscarProducto(intval($id));
         }
         if (isset($_POST["cantidad"]) && !empty($_POST["cantidad"])) {
             $cantidad = htmlspecialchars($_POST["cantidad"]);
@@ -27,14 +27,14 @@
                     guardarMensaje("danger", "La cantidad debe estar entre 1 y 10");
                 }
                 else if ($producto["stock"] === 0) {
-                    guardarMensaje("warning", "'$producto[game_title]' está agotado");
+                    guardarMensaje("warning", "'$producto[nombre]' está agotado");
                 }
                 else if ($producto["stock"] < $cantidad || $producto["stock"] === obtenerCarrito()[$id]) {
-                    guardarMensaje("warning", "Solo puedes llevar " . $producto["stock"] . " unidad(es) de '$producto[game_title]'");
+                    guardarMensaje("warning", "Solo puedes llevar " . $producto["stock"] . " unidad(es) de '$producto[nombre]'");
                 }
                 else {
                     agregarAlCarrito($producto, intval($cantidad));
-                    guardarMensaje("success", "'$producto[game_title]' añadido al carrito");
+                    guardarMensaje("success", "'$producto[nombre]' añadido al carrito");
                 }
                 break;
 
@@ -42,7 +42,7 @@
                 if (isset($cantidad)) {
                     actualizarCantidad($producto, intval($cantidad));
                     if ($producto["stock"] < $cantidad || $producto["stock"] < obtenerCarrito()[$id]) {
-                        guardarMensaje("warning", "Solo puedes llevar " . $producto["stock"] . " unidad(es) de '$producto[game_title]'");
+                        guardarMensaje("warning", "Solo puedes llevar " . $producto["stock"] . " unidad(es) de '$producto[nombre]'");
                     }
                 }
                 else {
@@ -71,7 +71,7 @@
 ?>
 <main class="container my-4">
     <?php
-        $lineas = lineasCarrito($juegos);
+        $lineas = lineasCarrito();
         $totales = totalesCarrito($lineas);
     ?>
 
@@ -95,7 +95,7 @@
                 <?php foreach ($lineas as $linea) {   
                 ?>
                 <tr>
-                    <td><?= e($linea["producto"]) ?></td>
+                    <td><a href="producto.php?id=<?= $linea["id"] ?>" class="link-dark" target="_blank"><?= e($linea['producto'])?></a></td>
                     <td><?= e($linea["unitario"]) ?></td>
                     <td>
                         <form method="post" action="carrito.php" class="d-flex gap-1">

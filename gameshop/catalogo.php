@@ -4,6 +4,7 @@ $title = "Catálogo";
 $plat = "";
 require_once("includes/inicio.php");
 require_once("includes/header.php");
+$juegos = obtenerProductos();
 
 if (array_key_exists("plat", $_GET)) {
     foreach ($plataformas as $plataforma) {
@@ -190,9 +191,9 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                             <div class="card-img-top bg-light d-flex align-items-center
                               justify-content-center fs-1 position-relative"
                                 style="height:110px">
-                                <?= e($juego["game_icon"]) ?>
+                                <?= e($juego["emoji"]) ?>
                                 <div class="position-absolute top-0 start-0 m-2">
-                                    <span class="badge <?= badge_plataforma($juego["game_platform"]) ?>"><?= e($juego["game_platform"]) ?></span>
+                                    <span class="badge <?= badge_plataforma($juego["plataforma"]) ?>"><?= e($juego["plataforma"]) ?></span>
                                 </div>
                                 <?php
                                 if ($juego["descuento"] > 0) {
@@ -205,7 +206,7 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
 
                             <div class="card-body d-flex flex-column">
                                 <h6 class="card-title mb-1">
-                                    <?= e($juego["game_title"]) ?>
+                                    <?= e($juego["nombre"]) ?>
                                 </h6>
                                 <!-- Estrellas de valoración -->
                                 <div class="text-warning small mb-1">
@@ -222,7 +223,7 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                                     ?>
                                 </div>
                                 <small class="text-muted">
-                                    <?= e($juego["game_genre"]) ?>
+                                    <?= e($juego["genero"]) ?>
                                 </small>
                                 <div class="mt-auto pt-3 d-flex justify-content-between align-items-center">
                                     <div>
@@ -255,7 +256,7 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                             </div>
 
                             <div class="card-footer bg-transparent">
-                                <a href="<?= "producto.php?slug=".generarSlug($juego["game_title"]) ?>" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
+                                <a href="<?= "producto.php?slug=".generarSlug($juego["nombre"]) ?>" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
                             </div>
 
                         </div>

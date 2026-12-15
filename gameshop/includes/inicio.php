@@ -9,5 +9,5 @@ require_once __DIR__ . '/usuarios.php';
 require_once __DIR__ . '/auth.php'; 
 require_once __DIR__ . '/productos.php';
 require_once __DIR__ . '/pedidos.php'; 
-
+require_once __DIR__ . '/plataformas.php';
 ?>

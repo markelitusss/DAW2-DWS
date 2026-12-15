@@ -5,7 +5,7 @@
     // ── 1. PROTEGER
     requerirLogin('checkout.php');
 
-    $lineas = lineasCarrito($juegos);
+    $lineas = lineasCarrito();
     $totales = totalesCarrito($lineas);
 
     if (empty($lineas)) {
