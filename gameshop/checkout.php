@@ -44,15 +44,24 @@
         }
 
         if (empty($errores)) {
-            $_SESSION["ultimo_pedido"] = [
-                "numero" => "GS-" . date("Ymd") . "-" . random_int(1000, 9999),
-                "lineas" => $lineas,
-                "totales" => $totales["total"],
-                "envio" => $envio
-            ];
+            try {
+                $pedidoId = crearPedido($usuario['id'], $lineas, $totales, $envio);
+            } 
+            catch (PDOException $e) {
+                error_log('Error al guardar el pedido: ' . $e->getMessage());
+                guardarMensaje('danger', 'No hemos podido guardar tu pedido. Inténtalo de nuevo.');
+                header('Location: carrito.php');
+                exit;
+            } 
+            catch (RuntimeException $e) {
+                guardarMensaje('warning', $e->getMessage() . ' Revisa tu carrito.');
+                header('Location: carrito.php');
+                exit;
+            }
 
             vaciarCarrito();
-            header("Location: pedido.php");
+            guardarMensaje('success', '¡Gracias por tu compra! Tu pedido se ha registrado correctamente.');
+            header('Location: pedido.php?id=' . $pedidoId);
             exit;
         }
     }

@@ -27,11 +27,17 @@
         $errores = validarRegistro($datos['nombre'], $datos['email'], $password, $password2);
 
         if (empty($errores)) {
-          crearUsuario($datos["nombre"], $datos["email"], $password);
-          guardarMensaje("success", "Usuario registrado con éxito");
-          
-          header("Location: login.php");
-          exit;
+          try {
+            crearUsuario($datos['nombre'], $datos['email'], $password);
+            guardarMensaje('success', 'Cuenta creada. Ya puedes iniciar sesión.');
+            header('Location: login.php');
+            exit;
+          } catch (PDOException $e) {
+            if ($e->getCode() !== '23000') {
+              throw $e;
+            }
+            $errores['email'] = 'Ya existe una cuenta con ese email.';
+          }
         }
 
     }

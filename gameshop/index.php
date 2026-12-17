@@ -29,7 +29,7 @@ assert(generarSlug(' ¡Hola, mundo! ') === 'hola-mundo');
           Envío gratis en pedidos superiores a 30 &euro;
         </p>
         <a href="catalogo.php" class="btn btn-light me-2">Ver catálogo</a>
-        <a href="#" class="btn btn-outline-light">Ver ofertas</a>
+        <a href="catalogo.php" class="btn btn-outline-light">Ver ofertas</a>
       </div>
       <div class="col-md-4 text-center fs-1">🕹️</div>
     </div>
@@ -141,7 +141,7 @@ assert(generarSlug(' ¡Hola, mundo! ') === 'hola-mundo');
         <small class="text-muted">Accede a tus pedidos, lista de deseos y ofertas
           exclusivas.</small>
       </div>
-      <a href="#" class="btn btn-primary">Crear cuenta gratis</a>
+      <a href="registro.php" class="btn btn-primary">Crear cuenta gratis</a>
     </div>
   </div>
 </main>

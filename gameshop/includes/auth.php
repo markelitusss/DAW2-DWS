@@ -6,7 +6,7 @@
     function iniciarSesion(array $usuario): void {
         session_regenerate_id(true);
         renovarCsrf();
-        $_SESSION["usuario"] = ["id" => $usuario["id"], "nombre" => $usuario["nombre"], "email" => $usuario["email"]];
+        $_SESSION["usuario"] = ["id" => $usuario["id"], "nombre" => $usuario["nombre"], "email" => $usuario["email"], "rol" => $usuario["rol"]];
     }
 
     function cerrarSesion(): void {

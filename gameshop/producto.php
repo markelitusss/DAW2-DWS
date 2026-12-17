@@ -109,12 +109,12 @@ require_once("includes/header.php");
             <!-- Bloque de precio -->
             <div class="mb-4">
                 <span class="fs-3 fw-bold text-primary">
-                    <?= precio_formateado($producto["precio"]) ?>
+                    <?= precio_formateado($producto["precio"] * (100 - $producto["descuento"]) / 100) ?>
                 </span>
                 
                 <?php if ($producto["descuento"] > 0) {?>
                 <span class="fs-5 text-muted text-decoration-line-through ms-2">
-                    <?= precio_formateado($producto["precio"] * (100 - $producto["descuento"]) / 100) ?>
+                    <?= precio_formateado($producto["precio"]) ?>
                 </span>
                 <span class="badge text-bg-danger ms-2">
                     <?= "Ahorras " . precio_formateado($producto["precio"] * ($producto["descuento"] / 100)) ?>

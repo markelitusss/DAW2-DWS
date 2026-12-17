@@ -256,7 +256,7 @@ $juegosFiltrado = filtrarPorPlataforma($juegos, $plat);
                             </div>
 
                             <div class="card-footer bg-transparent">
-                                <a href="<?= "producto.php?slug=".generarSlug($juego["nombre"]) ?>" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
+                                <a href="producto.php?id=<?= $juego["id"]?>" class="btn btn-sm btn-outline-secondary w-100">Ver ficha</a>
                             </div>
 
                         </div>

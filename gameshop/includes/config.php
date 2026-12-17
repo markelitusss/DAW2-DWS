@@ -40,5 +40,5 @@
     const DB_NAME = 'gameshop';
     const DB_USER = 'root';
     const DB_PASS = '';
-
+    
 ?>
